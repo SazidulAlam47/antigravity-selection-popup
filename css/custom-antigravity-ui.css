@@ -1,41 +1,11 @@
 /* Custom VS Code Quick Open & Command Palette Styling (Antigravity-inspired) */
 
 .quick-input-widget {
-  width: 740px !important;
-  margin-left: -370px !important;
-  border-radius: 12px !important;
-  padding: 8px !important;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55) !important;
-}
-
-.quick-input-header {
-  padding: 4px 6px 10px 6px !important;
-}
-
-.quick-input-box .monaco-inputbox,
-.quick-input-box .monaco-inputbox .input {
-  font-size: 18px !important;
-  padding: 6px 8px !important;
-  border-radius: 8px !important;
-}
-
-.quick-input-widget .quick-input-list,
-.quick-input-widget .quick-input-list .monaco-list-row,
-.quick-input-widget .quick-input-list .monaco-icon-label,
-.quick-input-widget .quick-input-list .monaco-icon-label .monaco-icon-name-container,
-.quick-input-widget .quick-input-list .monaco-icon-label .label-name,
-.quick-input-widget .quick-input-list .monaco-highlighted-label,
-.quick-input-widget .quick-input-list .quick-input-list-label {
-  font-size: 17px !important;
-}
-
-.quick-input-widget .quick-input-list .monaco-icon-label .label-description,
-.quick-input-widget .quick-input-list .monaco-icon-description-container {
-  font-size: 14px !important;
-  opacity: 0.78 !important;
-}
-
-.quick-input-widget .quick-input-list .monaco-keybinding-key {
-  font-size: 13px !important;
-  padding: 3px 7px !important;
+  width: 620px !important;
+  left: 50% !important;
+  margin-left: 0 !important;
+  transform: translateX(-50%) !important;
+  zoom: 1.16 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48) !important;
 }
