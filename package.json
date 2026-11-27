@@ -5,6 +5,10 @@
   "version": "1.0.0",
   "publisher": "sazidul-alam",
   "author": "Sazidul Alam",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SazidulAlam47/antigravity-selection-popup.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
