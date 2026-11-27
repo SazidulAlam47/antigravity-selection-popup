@@ -43,8 +43,8 @@
             "codelens",
             "both"
           ],
-          "default": "both",
-          "description": "How to display the 'Add to Chat' action when code is selected: 'codelens' (inline above selection, never steals focus), 'hover' (on mouse hover), or 'both'."
+          "default": "hover",
+          "description": "How to display the 'Add to Chat' action when code is selected: 'hover' (floating popup on hover, no line shift), 'codelens' (inline above selection), or 'both'."
         },
         "antigravitySelectionPopup.autoShowHover": {
           "type": "boolean",

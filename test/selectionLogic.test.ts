@@ -12,7 +12,7 @@ import {
 test('normalizeConfig applies defaults and clamps delayMs', () => {
   assert.deepEqual(normalizeConfig(), {
     enabled: true,
-    mode: 'both',
+    mode: 'hover',
     autoShowHover: false,
     mouseOnly: true,
     delayMs: 250,
@@ -37,7 +37,7 @@ test('normalizeConfig applies defaults and clamps delayMs', () => {
 
   assert.deepEqual(normalizeConfig({ mode: 'invalid', delayMs: 10 }), {
     enabled: true,
-    mode: 'both',
+    mode: 'hover',
     autoShowHover: false,
     mouseOnly: true,
     delayMs: 50,

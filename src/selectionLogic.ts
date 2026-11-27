@@ -46,7 +46,7 @@ export function normalizeConfig(rawConfig: RawPopupConfig = {}): PopupConfig {
   const mode: PopupMode =
     typeof rawConfig.mode === 'string' && VALID_MODES.has(rawConfig.mode)
       ? (rawConfig.mode as PopupMode)
-      : 'both';
+      : 'hover';
   const autoShowHover = rawConfig.autoShowHover === true;
   const mouseOnly = rawConfig.mouseOnly !== false;
   const rawDelay = Number(rawConfig.delayMs);
