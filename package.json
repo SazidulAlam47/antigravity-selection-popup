@@ -43,8 +43,13 @@
             "codelens",
             "both"
           ],
-          "default": "hover",
-          "description": "How to display the 'Add to Chat' action when code is selected: 'hover' (floating popup), 'codelens' (inline above selection), or 'both'."
+          "default": "both",
+          "description": "How to display the 'Add to Chat' action when code is selected: 'codelens' (inline above selection, never steals focus), 'hover' (on mouse hover), or 'both'."
+        },
+        "antigravitySelectionPopup.autoShowHover": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically trigger VS Code's hover popup after selection (disabled by default because VS Code's showHover command can steal editor focus and block Delete/Paste)."
         },
         "antigravitySelectionPopup.mouseOnly": {
           "type": "boolean",

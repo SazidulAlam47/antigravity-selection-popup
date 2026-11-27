@@ -3,6 +3,7 @@ export type PopupMode = 'hover' | 'codelens' | 'both';
 export interface RawPopupConfig {
   enabled?: unknown;
   mode?: unknown;
+  autoShowHover?: unknown;
   mouseOnly?: unknown;
   delayMs?: unknown;
 }
@@ -10,6 +11,7 @@ export interface RawPopupConfig {
 export interface PopupConfig {
   readonly enabled: boolean;
   readonly mode: PopupMode;
+  readonly autoShowHover: boolean;
   readonly mouseOnly: boolean;
   readonly delayMs: number;
 }
@@ -17,6 +19,7 @@ export interface PopupConfig {
 export interface HoverTriggerInput {
   readonly enabled: boolean;
   readonly mode: PopupMode;
+  readonly autoShowHover: boolean;
   readonly mouseOnly: boolean;
   readonly isMouseSelection: boolean;
   readonly hasNonEmptySelection: boolean;
@@ -43,14 +46,15 @@ export function normalizeConfig(rawConfig: RawPopupConfig = {}): PopupConfig {
   const mode: PopupMode =
     typeof rawConfig.mode === 'string' && VALID_MODES.has(rawConfig.mode)
       ? (rawConfig.mode as PopupMode)
-      : 'hover';
+      : 'both';
+  const autoShowHover = rawConfig.autoShowHover === true;
   const mouseOnly = rawConfig.mouseOnly !== false;
   const rawDelay = Number(rawConfig.delayMs);
   const delayMs = Number.isFinite(rawDelay)
     ? Math.min(2000, Math.max(50, rawDelay))
     : 250;
 
-  return { enabled, mode, mouseOnly, delayMs };
+  return { enabled, mode, autoShowHover, mouseOnly, delayMs };
 }
 
 /**
@@ -59,12 +63,13 @@ export function normalizeConfig(rawConfig: RawPopupConfig = {}): PopupConfig {
 export function shouldTriggerHover({
   enabled,
   mode,
+  autoShowHover,
   mouseOnly,
   isMouseSelection,
   hasNonEmptySelection,
   selectedText,
 }: HoverTriggerInput): boolean {
-  if (!enabled) return false;
+  if (!enabled || !autoShowHover) return false;
   if (mode !== 'hover' && mode !== 'both') return false;
   if (!hasNonEmptySelection) return false;
   if (!selectedText || selectedText.trim().length === 0) return false;

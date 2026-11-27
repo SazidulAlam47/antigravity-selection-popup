@@ -22,6 +22,7 @@ function getConfig(): PopupConfig {
   return normalizeConfig({
     enabled: cfg.get<boolean>('enabled'),
     mode: cfg.get<string>('mode'),
+    autoShowHover: cfg.get<boolean>('autoShowHover'),
     mouseOnly: cfg.get<boolean>('mouseOnly'),
     delayMs: cfg.get<number>('delayMs'),
   });
@@ -133,6 +134,7 @@ export function activate(context: vscode.ExtensionContext): void {
         !shouldTriggerHover({
           enabled: config.enabled,
           mode: config.mode,
+          autoShowHover: config.autoShowHover,
           mouseOnly: config.mouseOnly,
           isMouseSelection,
           hasNonEmptySelection: !selection.isEmpty,

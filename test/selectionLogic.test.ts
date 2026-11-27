@@ -12,7 +12,8 @@ import {
 test('normalizeConfig applies defaults and clamps delayMs', () => {
   assert.deepEqual(normalizeConfig(), {
     enabled: true,
-    mode: 'hover',
+    mode: 'both',
+    autoShowHover: false,
     mouseOnly: true,
     delayMs: 250,
   });
@@ -21,12 +22,14 @@ test('normalizeConfig applies defaults and clamps delayMs', () => {
     normalizeConfig({
       enabled: false,
       mode: 'codelens',
+      autoShowHover: true,
       mouseOnly: false,
       delayMs: 9999,
     }),
     {
       enabled: false,
       mode: 'codelens',
+      autoShowHover: true,
       mouseOnly: false,
       delayMs: 2000,
     }
@@ -34,16 +37,18 @@ test('normalizeConfig applies defaults and clamps delayMs', () => {
 
   assert.deepEqual(normalizeConfig({ mode: 'invalid', delayMs: 10 }), {
     enabled: true,
-    mode: 'hover',
+    mode: 'both',
+    autoShowHover: false,
     mouseOnly: true,
     delayMs: 50,
   });
 });
 
-test('shouldTriggerHover respects enabled, mode, mouseOnly, and non-empty text', () => {
+test('shouldTriggerHover respects enabled, autoShowHover, mode, mouseOnly, and non-empty text', () => {
   const base: HoverTriggerInput = {
     enabled: true,
     mode: 'hover',
+    autoShowHover: true,
     mouseOnly: true,
     isMouseSelection: true,
     hasNonEmptySelection: true,
@@ -51,6 +56,7 @@ test('shouldTriggerHover respects enabled, mode, mouseOnly, and non-empty text',
   };
 
   assert.equal(shouldTriggerHover(base), true);
+  assert.equal(shouldTriggerHover({ ...base, autoShowHover: false }), false);
   assert.equal(shouldTriggerHover({ ...base, enabled: false }), false);
   assert.equal(shouldTriggerHover({ ...base, mode: 'codelens' }), false);
   assert.equal(shouldTriggerHover({ ...base, mode: 'both' }), true);
