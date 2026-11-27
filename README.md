@@ -21,10 +21,10 @@ This extension contributes the following settings:
 ## Installation
 
 ### From VSIX (manual)
-1. Download `antigravity-selection-popup-1.0.0.vsix` from the [Releases](../../releases) page.
+1. Download `antigravity-selection-popup-1.0.1.vsix` from the [Releases](../../releases) page.
 2. In VS Code open the Extensions view (`Ctrl+Shift+X`) → **`...`** menu → **Install from VSIX...**, or run:
    ```bash
-   code --install-extension antigravity-selection-popup-1.0.0.vsix
+   code --install-extension antigravity-selection-popup-1.0.1.vsix
    ```
 3. Reload VS Code when prompted (`Developer: Reload Window`).
 
