@@ -150,17 +150,25 @@ export function activate(context: vscode.ExtensionContext): void {
           currentEditor === editor &&
           !currentEditor.selection.isEmpty
         ) {
-          vscode.commands.executeCommand('editor.action.showHover');
+          vscode.commands.executeCommand('editor.action.showHover', {
+            focus: 'noFocus',
+          });
         }
       }, config.delayMs);
     }
   );
+
+  // Cancel pending popup if the user starts typing, deleting, or pasting
+  const docChangeListener = vscode.workspace.onDidChangeTextDocument(() => {
+    clearTimer();
+  });
 
   context.subscriptions.push(
     addToChatCmd,
     hoverProvider,
     codeLensProvider,
     selectionListener,
+    docChangeListener,
     codeLensEmitter,
     { dispose: clearTimer }
   );
