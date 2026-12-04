@@ -3,7 +3,7 @@
   "displayName": "Antigravity Selection Popup",
   "description": "Shows a compact 'Add to Chat  Ctrl+L' popup when code is selected and triggers Antigravity's Add Selection to Chat (Ctrl+L) on click.",
   "version": "1.0.1",
-  "publisher": "sazidul-alam",
+  "publisher": "SazidulAlam",
   "author": "Sazidul Alam",
   "repository": {
     "type": "git",
